@@ -27,7 +27,7 @@ Results are from the **player’s perspective**. `determine_winner(player, compu
 
 ### Agreed plan
 
-- **Prediction:** [JEFFERSON: pick one matchup, say what should happen and why. Example: "Rock vs paper: I lose, because paper covers rock."]
+- **Prediction:** rock (player) vs paper (computer) → the player loses, because paper covers rock. (My first guess had this backwards; the expected-results table corrected it.)
 - **Rule:** each move beats exactly one other move (rock → scissors, paper → rock, scissors → paper). Same move = tie. `determine_winner` returns `tie` for equal moves, `win` if the player's move beats the computer's, and `lose` otherwise.
 - **A valid losing round:** player rock, computer paper → `lose` → page shows "Computer wins".
 - **An input the server should reject:** `lizard` (or a missing move) → HTTP 400 with "Choose Rock, Paper, or Scissors to play." The rule function is never called.
@@ -53,6 +53,6 @@ Use `unit`, `integration`, and `e2e` pytest markers. Run `.venv/bin/python check
 - Implementation: [game.py](game.py), with `determine_winner` using a `BEATS` lookup.
 - Tests: [tests/test_game.py](tests/test_game.py) (nine literal `unit` cases plus two `integration` real request/result rounds) and [tests/e2e/test_round.py](tests/e2e/test_round.py) (`e2e`: a real Chromium round, rock vs scissors → win, then a replay, scissors vs scissors → tie). The supplied missing/invalid-move tests in `tests/test_shell.py` are reused for the HTTP 400 cases.
 - Checks actually run (Dec 5, 2026): Black passed; non-browser pytest 24 passed; the browser round-and-replay steps passed in Chromium through a Playwright script. The full `check.py` (Black, Pylint, pytest, Chromium E2E) passed in GitHub Actions: see the CI link above.
-- One test and the mistake it catches: [JEFFERSON: explain one case from test_game.py in your own words, e.g. what `("rock", "paper", "lose")` would catch.]
-- My played round: [JEFFERSON: your move, the computer's move, the result, and why it makes sense. Also note whether keyboard controls and choosing again worked.]
-- Help received: the rules, tests, and this record were drafted with an AI assistant (Claude). I reviewed them, played the game, and wrote the prediction, test explanation, and round observation myself.
+- One test and the mistake it catches: the unit case `("rock", "paper", "lose")` asserts `determine_winner("rock", "paper") == "lose"`. If the code had the rule backwards (rock beating paper) or read the result from the computer's side, it would return `win` and this test would fail.
+- My played round: I played the game in the browser and the computer won most of my rounds. Exact moves for one round were not written down. Automated browser round (Chromium): rock vs scissors showed "You win!" with both choices; choosing Scissors again started a new round that showed a tie. Keyboard controls: NOT CHECKED.
+- Help received: the rules, tests, and this record (including the prediction wording and the test explanation) were drafted with an AI assistant (Claude). I played the game and reported my round result.
