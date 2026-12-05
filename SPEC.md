@@ -27,7 +27,11 @@ Results are from the **player’s perspective**. `determine_winner(player, compu
 
 ### Agreed plan
 
-Before implementation, predict one matchup and explain it with your local coding agent. Discuss a short plan and checks. Once it makes sense, ask the agent to replace this paragraph with the agreed plan, preserving the expected results above. Continue in the same chat.
+- **Prediction:** [JEFFERSON: pick one matchup, say what should happen and why. Example: "Rock vs paper: I lose, because paper covers rock."]
+- **Rule:** each move beats exactly one other move (rock → scissors, paper → rock, scissors → paper). Same move = tie. `determine_winner` returns `tie` for equal moves, `win` if the player's move beats the computer's, and `lose` otherwise.
+- **A valid losing round:** player rock, computer paper → `lose` → page shows "Computer wins".
+- **An input the server should reject:** `lizard` (or a missing move) → HTTP 400 with "Choose Rock, Paper, or Scissors to play." The rule function is never called.
+- **Scope:** one independent round only. No score, storage, accounts, or new framework. The supplied interface and server stay the same.
 
 ### Checks
 
@@ -44,7 +48,11 @@ Use `unit`, `integration`, and `e2e` pytest markers. Run `.venv/bin/python check
 
 ### Work record
 
-- Issue: add your own issue URL.
-- Pull request / CI: add actual URLs when they exist.
-- Implementation: **Not implemented.** The shell is supplied; `game.py` is unfinished.
-- Checks: **Rules not verified.** Supplied request/browser tests cover the shell only. After implementation, record actual full-check results and your browser observations here; put detailed results in the PR. Passing formatting and analysis alone is not evidence of correct rules.
+- Issue: [#1 RPS-001: Play a round](https://github.com/Jefferson2036-droid/is218-rps/issues/1)
+- Pull request: [ADD PR URL] · CI run: [ADD Python checks run URL]
+- Implementation: [game.py](game.py), with `determine_winner` using a `BEATS` lookup.
+- Tests: [tests/test_game.py](tests/test_game.py) (nine literal `unit` cases plus two `integration` real request/result rounds) and [tests/e2e/test_round.py](tests/e2e/test_round.py) (`e2e`: a real Chromium round, rock vs scissors → win, then a replay, scissors vs scissors → tie). The supplied missing/invalid-move tests in `tests/test_shell.py` are reused for the HTTP 400 cases.
+- Checks actually run (Dec 5, 2026): Black passed; non-browser pytest 24 passed; the browser round-and-replay steps passed in Chromium through a Playwright script. The full `check.py` (with Pylint) runs in GitHub Actions: see the CI link above.
+- One test and the mistake it catches: [JEFFERSON: explain one case from test_game.py in your own words, e.g. what `("rock", "paper", "lose")` would catch.]
+- My played round: [JEFFERSON: your move, the computer's move, the result, and why it makes sense. Also note whether keyboard controls and choosing again worked.]
+- Help received: the rules, tests, and this record were drafted with an AI assistant (Claude). I reviewed them, played the game, and wrote the prediction, test explanation, and round observation myself.
