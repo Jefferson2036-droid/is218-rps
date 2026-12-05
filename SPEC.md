@@ -49,10 +49,10 @@ Use `unit`, `integration`, and `e2e` pytest markers. Run `.venv/bin/python check
 ### Work record
 
 - Issue: [#1 RPS-001: Play a round](https://github.com/Jefferson2036-droid/is218-rps/issues/1)
-- Pull request: [ADD PR URL] · CI run: [ADD Python checks run URL]
+- Pull request: [#2 RPS-001: Play a round](https://github.com/Jefferson2036-droid/is218-rps/pull/2) · CI run: [Python checks (passed)](https://github.com/Jefferson2036-droid/is218-rps/actions/runs/47567736302)
 - Implementation: [game.py](game.py), with `determine_winner` using a `BEATS` lookup.
 - Tests: [tests/test_game.py](tests/test_game.py) (nine literal `unit` cases plus two `integration` real request/result rounds) and [tests/e2e/test_round.py](tests/e2e/test_round.py) (`e2e`: a real Chromium round, rock vs scissors → win, then a replay, scissors vs scissors → tie). The supplied missing/invalid-move tests in `tests/test_shell.py` are reused for the HTTP 400 cases.
-- Checks actually run (Dec 5, 2026): Black passed; non-browser pytest 24 passed; the browser round-and-replay steps passed in Chromium through a Playwright script. The full `check.py` (with Pylint) runs in GitHub Actions: see the CI link above.
+- Checks actually run (Dec 5, 2026): Black passed; non-browser pytest 24 passed; the browser round-and-replay steps passed in Chromium through a Playwright script. The full `check.py` (Black, Pylint, pytest, Chromium E2E) passed in GitHub Actions: see the CI link above.
 - One test and the mistake it catches: [JEFFERSON: explain one case from test_game.py in your own words, e.g. what `("rock", "paper", "lose")` would catch.]
 - My played round: [JEFFERSON: your move, the computer's move, the result, and why it makes sense. Also note whether keyboard controls and choosing again worked.]
 - Help received: the rules, tests, and this record were drafted with an AI assistant (Claude). I reviewed them, played the game, and wrote the prediction, test explanation, and round observation myself.
